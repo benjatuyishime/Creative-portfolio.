@@ -32,17 +32,19 @@
       filters.innerHTML = all.map(c => `<button class="filter-button ${c.id===active?'active':''}" data-filter="${esc(c.id)}" type="button">${esc(c.name)}</button>`).join('');
       const shown = categories.filter(c => active === 'all' || c.id === active);
       const illustrationFiles = [
-        {file:'illustration-01.jpg', name:'63'},
-        {file:'illustration-02.jpg', name:'Bimaboy'},
-        {file:'illustration-03.jpg', name:'Day 2'},
-        {file:'illustration-04.jpg', name:'Day 19'},
-        {file:'illustration-05.jpg', name:'Final Artwork'},
-        {file:'illustration-06.jpg', name:'G63'},
-        {file:'illustration-07.jpg', name:'MK4'},
-        {file:'illustration-08.jpg', name:'Untitled Artwork 4'},
-        {file:'illustration-09.jpg', name:'Untitled Artwork 5'},
-        {file:'illustration-10.jpg', name:'Untitled Artwork 7'}
-      ];
+  {file:'63.jpg', name:'63'},
+  {file:'African taxi.jpg', name:'African Taxi'},
+  {file:'BMW M5.jpg', name:'BMW M5'},
+  {file:'Bimaboy.jpg', name:'Bimaboy'},
+  {file:'FIA.jpg', name:'FIA'},
+  {file:'G63 in the garage.jpg', name:'G63 in the Garage'},
+  {file:'Jessy.jpg', name:'Jessy'},
+  {file:'Last Friday.jpg', name:'Last Friday'},
+  {file:'MK4.jpg', name:'MK4'},
+  {file:'Skol Ad.jpg', name:'Skol Ad'},
+  {file:'WRX.jpg', name:'WRX'},
+  {file:'Yellow Land Rover.jpg', name:'Yellow Land Rover'}
+];
       const shuffledIllustrations = [...illustrationFiles];
       for (let i = shuffledIllustrations.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffledIllustrations[i], shuffledIllustrations[j]] = [shuffledIllustrations[j], shuffledIllustrations[i]]; }
       const gallery = (active === 'all' || active === 'illustrations') ? `<section class="illustration-gallery" aria-label="Illustrations gallery">${shuffledIllustrations.map(item => `<figure class="illustration-item"><img src="assets/illustrations/${item.file}" alt="${esc(item.name)}" loading="lazy"><figcaption class="illustration-caption">${esc(item.name)}</figcaption></figure>`).join('')}</section>` : '';
