@@ -56,3 +56,4 @@ Do not change your Namecheap DNS or Vercel domain settings for this content upda
 - Never store passwords, API keys or credentials in front-end files or a public repository.
 - The contact email uses a `mailto:` link and the phone uses a WhatsApp link. No contact form backend is included.
 - The security headers in `vercel.json` are a baseline, not a complete security audit.
+Portfolio deployment update — triggering the latest Vercel build.
