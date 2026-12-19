@@ -45,11 +45,59 @@
   {file:'WRX.jpg', name:'WRX'},
   {file:'Yellow Land Rover.jpg', name:'Yellow Land Rover'}
 ];
-      const shuffledIllustrations = [...illustrationFiles];
-      for (let i = shuffledIllustrations.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffledIllustrations[i], shuffledIllustrations[j]] = [shuffledIllustrations[j], shuffledIllustrations[i]]; }
-      const gallery = (active === 'all' || active === 'illustrations') ? `<section class="illustration-gallery" aria-label="Illustrations gallery">${shuffledIllustrations.map(item => `<figure class="illustration-item"><img src="assets/illustrations/${item.file}" alt="${esc(item.name)}" loading="lazy"><figcaption class="illustration-caption">${esc(item.name)}</figcaption></figure>`).join('')}</section>` : '';
-      const otherCards = shown.filter(c => c.id !== 'illustrations').map((c) => `<article class="project-card" style="--tile-color:${esc(c.color)};--tile-ink:${['#DF2331','#0E7CE3'].includes(c.color)?'#fff':'#17231d'}"><span class="project-number">COLLECTION / ${esc(c.name.toUpperCase())}</span><div><h3>${esc(c.name)}</h3><p>${esc(c.description)}</p><p class="project-folder">${esc(c.folder)}</p></div></article>`).join('');
-      grid.innerHTML = gallery + otherCards;
+const childrenBookFiles = [
+  {file: 'ADMA background.jpg', name: 'ADMA Background'},
+  {file: 'African.jpg', name: 'African'},
+  {file: 'Festhi Kids at the beach 2.jpg', name: 'Festhi Kids at the Beach'},
+  {file: 'Festhi Kids at the beach.jpg', name: 'Festhi Kids at the Beach'},
+  {file: 'Festhi market.jpg', name: 'Festhi Market'},
+  {file: 'Little haiti 5.jpg', name: 'Little Haiti'},
+  {file: 'Students playing football.jpg', name: 'Students Playing Football'},
+  {file: 'The adventures of Feza 12.jpg', name: 'The Adventures of Feza'},
+  {file: 'The adventures of Feza 2.jpg', name: 'The Adventures of Feza'},
+  {file: 'The adventures of Feza 3.jpg', name: 'The Adventures of Feza'},
+  {file: 'The adventures of Feza 5.jpg', name: 'The Adventures of Feza'},
+  {file: 'The adventures of Feza Cover.jpg', name: 'The Adventures of Feza — Cover'},
+  {file: 'iWPS citizen.jpg', name: 'iWPS Citizen'},
+  {file: 'iWPS community.jpg', name: 'iWPS Community'},
+  {file: 'iWPS female power.jpg', name: 'iWPS Female Power'},
+  {file: 'iWPS lecturing.jpg', name: 'iWPS Lecturing'}
+];
+
+function makeGallery(files, folder, label) {
+  return `<section class="illustration-gallery" aria-label="${label} gallery">
+    ${files.map(item => `
+      <figure class="project-card">
+        <img src="${folder}${item.file}" alt="${item.name}" loading="lazy">
+        <figcaption>${item.name}</figcaption>
+      </figure>
+    `).join('')}
+  </section>`;
+}
+
+const shuffledIllustrations = [...illustrationFiles];
+for (let i = shuffledIllustrations.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffledIllustrations[i], shuffledIllustrations[j]] =
+    [shuffledIllustrations[j], shuffledIllustrations[i]];
+}
+
+let gallery = '';
+if (active === 'all' || active === 'illustrations') {
+  gallery = makeGallery(shuffledIllustrations, 'assets/illustrations/', 'Illustrations');
+}
+if (active === 'children-books') {
+  gallery = makeGallery(childrenBookFiles, 'assets/children-Books/', 'Children’s Books');
+}
+
+const otherCards = shown
+  .filter(c => c.id === 'concept-art')
+  .map(c => `<article class="project-card" style="--tile-color:${esc(c.color)}">
+    <h2>${esc(c.name)}</h2>
+    <p>${esc(c.description)}</p>
+  </article>`).join('');
+
+grid.innerHTML = gallery + otherCards;
     }
     filters.addEventListener('click', e => {
       const btn = e.target.closest('[data-filter]');
