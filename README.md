@@ -1,24 +1,58 @@
 # Benjamin Tuyishime — Portfolio
 
-A responsive, clean and minimal portfolio for a Rwandan digital artist, illustrator and creative based in Kigali. Built with plain HTML, CSS and JavaScript for static hosting on Vercel.
+A static four-page portfolio built with HTML, CSS and vanilla JavaScript.
 
-## Files
-- `index.html` — page content, SEO metadata and portfolio sections
-- `style.css` — visual design, layout, responsive styles and accessibility states
-- `script.js` — mobile navigation and current year
-- `vercel.json` — baseline browser security headers for Vercel deployments
+## Main pages
+- `index.html` — Home
+- `work.html` — Work
+- `about.html` — About
+- `contact.html` — Contact
 
-## Before publishing
-1. Replace the temporary graphic panels in the Work section with your real illustrations, children's book pages, posters, animation stills, merchandise and social media work. Do not present the temporary panels as completed projects.
-2. Add your professional email address and real social profile URLs in the Contact section.
-3. Review the About copy and project descriptions for accuracy.
-4. Test the site on a phone and desktop, and check the browser console for errors.
+## Work categories
+The Work page and homepage category links contain **only these three collections**:
+1. Illustrations — `assets/illustrations/`
+2. Children's Books — `assets/children-Books/`
+3. Concept Art — `assets/Concept-Art/`
 
-## Local preview
-Open `index.html` in a browser, or run a local static server from this folder.
+Animation, Merchandise and Social Media are not separate Work categories in this version.
 
-## Deploy to Vercel
-Commit and push all files, including `vercel.json`, to the GitHub repository connected to Vercel. Vercel will automatically build and deploy the static site. No build command is required; the output directory is `.`.
+## Illustrations gallery
+The Illustrations collection includes 10 supplied artworks, converted from TIFF to optimized JPG. The gallery shuffles their order on each page load and reveals each artwork's title at the bottom on hover. Titles remain visible on small touch screens.
 
-## Security notes
-`vercel.json` adds baseline security headers: content-type protection, referrer policy, a restrictive permissions policy, clickjacking protection and a Content Security Policy. The current policy permits Google Fonts and HTTPS images. If you later add video embeds, analytics, forms or other third-party services, review and update the policy deliberately rather than disabling it. Never put private API keys, passwords or access tokens in frontend files or a public repository.
+## Add more artwork
+Place optimized JPG, PNG or WebP files in the matching category folder:
+- `assets/illustrations/`
+- `assets/children-Books/`
+- `assets/Concept-Art/`
+
+The 10 illustration images are already included. The Children's Books and Concept Art folders are prepared for your artwork. Keep the original TIFF files safely on your computer; browsers do not reliably display TIFF images. For GitHub's browser uploader, keep each file below 25 MB; ideally optimize portfolio images to around 1–3 MB each.
+
+For the Illustrations gallery, the supplied ten images and their display names are already connected in `script.js`. When adding new images to that gallery, add their filenames and titles to the `illustrationFiles` list in `script.js`. Children's Books and Concept Art currently appear as category collection cards until their images and project titles are connected to the gallery.
+
+## Update your information
+Edit `site-content.js` to update your biography, email, phone and social profile links. Do not add passwords, API keys or private credentials.
+
+## Colors
+The selected category colors are:
+- Home: `#03A470`
+- Illustrations: `#DF2331`
+- Children's Books: `#FEB937`
+- Concept Art: `#45D6F4`
+- About: `#DAE61A`
+- Contact: `#407CBF`
+
+## Deploy to your existing GitHub + Vercel setup
+1. Extract this ZIP on your computer.
+2. Back up your current GitHub repository first.
+3. Upload the **contents** of this folder to the root of your existing `Creative-portfolio` repository — not the ZIP and not the enclosing folder.
+4. Keep the `assets` folder and its three category subfolders in the same structure.
+5. Commit the changes. Vercel should deploy automatically if this repository is connected to your existing Vercel project.
+6. Check the Vercel deployment status, then test `https://benjatuyishime.com` and `https://www.benjatuyishime.com`.
+
+Do not change your Namecheap DNS or Vercel domain settings for this content update. Review any existing custom `vercel.json` rewrites/redirects before replacing that file.
+
+## Security and privacy
+- The public email and phone are displayed because they were intentionally supplied for the portfolio.
+- Never store passwords, API keys or credentials in front-end files or a public repository.
+- The contact email uses a `mailto:` link and the phone uses a WhatsApp link. No contact form backend is included.
+- The security headers in `vercel.json` are a baseline, not a complete security audit.
